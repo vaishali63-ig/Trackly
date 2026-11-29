@@ -33,3 +33,14 @@ export const clearData = async ()=>{
     console.log(err)
   }
 }
+
+export const updatTracking = async(data)=>{
+  try{
+
+  await db.purchases.update(data.id,{
+    ...data
+  })
+}catch(err){
+  console.log(err)
+}
+}

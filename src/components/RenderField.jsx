@@ -60,12 +60,12 @@ const RenderField = ({field,purchase,setPurchase})=>{
                 case "date":
                     return <div className="w-[90%] lg:w-[45%] ">
                         <label className="font-semibold" htmlFor={field.key}>{field.displayName}</label>
-                        <input value={purchase[field.key]} onChange={(e)=>handleOnChange(e)} required={field.isRequired} className="w-[100%] p-2 border border-zinc 200 rounded-lg shadow" placeholder={field?.placeholder??field?.displayName??""} type="date" id={field.key} />
+                        <input min={field.key=="warrantyExpiry"?purchase.purchaseDate:""} value={purchase[field.key]} onChange={(e)=>handleOnChange(e)} required={field.isRequired} className="w-[100%] p-2 border border-zinc 200 rounded-lg shadow" placeholder={field?.placeholder??field?.displayName??""} type="date" id={field.key} />
                     </div>
                 case "textArea":
                     return <div className="w-[100%]">
                         <label className="font-semibold" htmlFor={field.key}>{field.displayName}</label>
-                        <textarea value={purchase[field.key]} onChange={(e)=>handleOnChange(e)} required={field.isRequired} className="w-[100%] p-2 border border-zinc 200 rounded-lg shadow" placeholder={field?.placeholder??field?.displayName??""} type="date" id={field.key}></textarea>
+                        <textarea value={purchase[field.key]} onChange={(e)=>handleOnChange(e)} required={field.isRequired} className="w-[100%] p-4 border border-zinc 200 rounded-lg shadow" placeholder={field?.placeholder??field?.displayName??""} type="date" id={field.key}></textarea>
                     </div>
                 case "imageArray":
                     return <div className="w-[100%] py-2">

@@ -14,7 +14,7 @@ function createWindow(){
         }
     })
 
-    window.webContents.openDevTools();
+    // window.webContents.openDevTools();
 
     if (!app.isPackaged){
         window.loadURL("http://localhost:5173/")

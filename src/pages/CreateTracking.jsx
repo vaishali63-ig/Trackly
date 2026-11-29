@@ -6,7 +6,9 @@ import { useNavigate } from "react-router";
 
 const CreateTracking = ()=>{
     const navigate = useNavigate();
-    const [purchase,setPurchase] = useState({});
+    const [purchase,setPurchase] = useState({
+        purchaseDate: new Date().toLocaleDateString("en-CA")
+    });
     const [response,setResponse] = useState({message:"",status:"",output:""})
     const handleSubmit = async (e)=>{
         e.preventDefault();

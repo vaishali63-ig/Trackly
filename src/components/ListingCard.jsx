@@ -4,7 +4,6 @@ const ListingCard = ({purchase})=>{
     const [currentImg,setCurrentImg] = useState(0)
     const getCurrentImage = ()=>{
         try{
-            console.log("image:",purchase?.images?.[currentImg])
             return URL.createObjectURL(purchase?.images?.[currentImg]||"")
 
         }catch(err){
@@ -32,7 +31,6 @@ const ListingCard = ({purchase})=>{
                 <p className="font-semibold">Purchase Date: <span className="font-normal">{purchase.purchaseDate||""}</span></p>
                 <p className="font-semibold">Warranty: <span className="font-normal">{purchase.warrantyExpiry||"No Warranty"}</span></p>
                 <p className="font-light text-sm text-end w-[100%] py-3">-{purchase.createdAt}</p>
-
             </div>
             </div> 
         </div>

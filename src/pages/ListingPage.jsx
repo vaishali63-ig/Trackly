@@ -2,8 +2,10 @@ import { useEffect, useState } from "react"
 import { getAllTracking } from "../database/trackService";
 import { NavLink } from "react-router";
 import ListingCard from "../components/ListingCard";
+import CardView from "../components/CardView";
 
 const ListingPage = ()=>{
+    const [selectedCard,setSelectedCard] = useState(null);
     const [AllPurchases,setAllPurchases] = useState([])
     const [response,setResponse] = useState({message:"",status:"",output:""})
     useEffect(()=>{
@@ -22,17 +24,24 @@ const ListingPage = ()=>{
     },[])
     return(
         <div className="p-4 h-[100%] w-[100%] overflow-y-auto">
+            {selectedCard&&<CardView setAllPurchases={setAllPurchases} setSelectedCard={setSelectedCard} purchase={AllPurchases?.filter((p)=>p.id==selectedCard)?.[0]||{}}/>}
             <div className="flex flex-wrap justify-between lg:justify-around gap-4">
                 {
                     AllPurchases.map((p)=>{
                         return(
-                          <NavLink className="w-[100%] lg:w-[45%] h-[20rem] lg:h-[14rem]" >
+                          <NavLink onClick={()=>setSelectedCard(p.id)} className="w-[100%] lg:w-[45%] h-[20rem] lg:h-[17rem] transition:transform duration-250 ease-in-out  hover:scale-102" >
                             <ListingCard purchase={p}/>
                           </NavLink>
                         )
                     })
                 }
             </div>
+            {
+                response.status=="failed"&&<p className="text-red-500 text-center p-2">{response.message}</p>
+            }
+            {
+                response.status=="loading"&&<p className="text-center p-2">{response.message}</p>
+            }
         </div>
     )
 }

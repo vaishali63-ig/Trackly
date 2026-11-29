@@ -11,7 +11,7 @@ const NavBar = ()=>{
             <img className="h-[80%] rounded-lg" src={logo} alt="" />
             <p className="font-semibold text-lg text-orange-500 ">Trackly</p>
         </div>
-        <button onClick={handleClear}>clear</button>
+        {/* <button onClick={handleClear}>clear</button> */}
         </div>
     )
 }

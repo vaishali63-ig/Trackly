@@ -2,11 +2,11 @@ export const SideBarOptions = [
     {
         id:"1",
         page:"/",
-        title:"My Trackings"
+        title:"My Purchases"
     },
     {
         id:"2",
         page:"/create",
-        title:"Create New Tracking"
+        title:"Create New Purchase"
     }
 ]

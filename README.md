@@ -1,11 +1,11 @@
 # Trackly
-Trackly is an offline windows application which tracks your purchases, warranties and importent details
+Trackly is an offline windows application which tracks your purchases, warranties and important details
 
 ## Features
 - **Track Purchases** - keeps track of your purchases.
-- **Warranty Tracking** - keeps tracking of youy product waarranty.
+- **Warranty Tracking** - keeps tracking of your product warranty.
 - **Update Warranty** - Can Extend Warranty by update warranty feature.
-- **Image Support** - Can upload and store upto 5 images per purchase.
+- **Image Support** - Can upload and store up to 5 images per purchase.
 
 ## Tech Stack
 - react.js

@@ -11,3 +11,25 @@ export const createTracking = async (purchase)=>{
       console.log(err)
     }
 }
+
+export const getAllTracking = async ()=>{
+  try{
+  return await db.purchases
+   .orderBy("purchaseDate")
+   .reverse()
+   .toArray()
+  }catch(err){
+    console.log(err)
+  }
+}
+
+// creating this for only development mode to clear invalide data
+export const clearData = async ()=>{
+  try{
+
+    return await db.purchases.clear();
+
+  }catch(err){
+    console.log(err)
+  }
+}

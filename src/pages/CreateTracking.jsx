@@ -1,11 +1,29 @@
 import { useState } from "react";
 import { purchaseSchema } from "../common/purchaseSchema";
 import RenderField from "../components/RenderField";
+import { createTracking } from "../database/trackService";
+import { useNavigate } from "react-router";
 
 const CreateTracking = ()=>{
-    const [purchase,setPurchase] = useState({})
-    const handleSubmit = (e)=>{
+    const navigate = useNavigate();
+    const [purchase,setPurchase] = useState({});
+    const [response,setResponse] = useState({message:"",status:"",output:""})
+    const handleSubmit = async (e)=>{
         e.preventDefault();
+        if (!purchase.images?.length){
+            alert("please input atliest 1 image")
+            return;
+        }
+        try{
+        console.log("data:",purchase)
+          setResponse({status:"loading",message:"saving..."})
+          await createTracking(purchase);
+          setResponse({message:"saved successfully",status:"success"})
+          setPurchase({})
+          navigate("/")
+        }catch(err){
+            setResponse({message:`${err}`,status:"failed"})
+        }
     }
     return(
         <div className="p-4 h-[100%] w-[100%] overflow-y-auto">
@@ -22,6 +40,15 @@ const CreateTracking = ()=>{
             <button type="submit" className="cursor-pointer p-2 text-lg text-white bg-orange-500 font-semibold border border-zinc-100 shadow rounded-lg">CREATE</button>
             </div>
             </form>
+            {
+                response?.status=="failed"&&<p className="py-2 text-red text-center">{response.message}</p>
+            }
+            {
+                response?.status=="success"&&<p className="py-2 text-green text-center">{response.message}</p>
+            }
+            {
+                response?.status=="loading"&&<p className="py-2 text-center">{response.message}</p>
+            }
         </div>
     )
 }

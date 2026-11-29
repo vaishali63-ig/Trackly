@@ -1,6 +1,6 @@
 import Dexie from "dexie";
 
-const db = new Dexie(TracklyDb);
+const db = new Dexie("TracklyDb");
 
 db.version(1).stores({
     purchases:`
@@ -8,7 +8,7 @@ db.version(1).stores({
     name,
     category,
     brand,
-    purchasedate,
+    purchaseDate,
     warrantyExpiry,
     price
     `

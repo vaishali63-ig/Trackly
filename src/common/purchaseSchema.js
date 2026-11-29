@@ -7,6 +7,14 @@ export const purchaseSchema = [
         isRequired:false
     },
     {
+        key:"name",
+        displayName:"Name",
+        type:"string",
+        viewOnly:false,
+        isRequired:true,
+        placeholder: "Enter name of product like: T.V., Phone etc."
+    },
+    {
         key:"category",
         displayName:"Category",
         type:"string",
@@ -30,6 +38,14 @@ export const purchaseSchema = [
         isRequired:true
     },
     {
+        key:"summary",
+        displayName: "Summary",
+        type:"textArea",
+        viewOnly:false,
+        isRequired:true,
+        placeholder:"Write a sort note that is importent or to remember something special"
+    },
+    {
         key:"purchaseDate",
         displayName:"Purchase Date",
         type:"date",
@@ -37,11 +53,11 @@ export const purchaseSchema = [
         isRequired:true
     },
     {
-        kry:"warrantyExpiry",
+        key:"warrantyExpiry",
         displayName:"Warranty Expiry",
         type:"date",
         viewOnly:false,
-        isRequired:true
+        isRequired:false
     },
     {
         key:"images",

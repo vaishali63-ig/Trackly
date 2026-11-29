@@ -1,16 +1,47 @@
-# React + Vite
+# Trackly
+Trackly is an offline windows application which tracks your purchases, warranties and importent details
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Features
+- **Track Purchases** - keeps track of your purchases.
+- **Warranty Tracking** - keeps tracking of youy product waarranty.
+- **Update Warranty** - Can Extend Warranty by update warranty feature.
+- **Image Support** - Can upload and store upto 5 images per purchase.
 
-Currently, two official plugins are available:
+## Tech Stack
+- react.js
+- tailwindcss
+- electron
+- dexie
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting Started
 
-## React Compiler
+Clone repository
+```
+git clone https://github.com/vaishali63-ig/Trackly.git
+```
+Go to the project diactory
+```
+cd Trackly
+```
+Install dependancies
+```
+npm install
+```
+Start the development server
+```
+npm run electron:dev
+```
+Buld the application
+```
+npm run electron:build
+```
+You can find the exe file to install the application in the release folder.
+## Privacy
+Trackly is a fully offline application stores data locally and keeps it private instead of storing on a server
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Next Features
+- Warranty Notifications
+- Purchase Search Filters
+- Purchase Reminders
+---
+Made to make purchases, warranties and product information easier to manage.

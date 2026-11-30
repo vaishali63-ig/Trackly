@@ -3,20 +3,9 @@ import './App.css'
 import ListingPage from './pages/ListingPage'
 import NavBar from './components/NavBar'
 import SideBar from './components/SideBar'
-import { useState } from 'react'
 import CreateTracking from './pages/CreateTracking'
 
 function App() {
-
-  const [AllTrackings,setAllTracking] = useState([{
-    title:"t1",
-    description:"d1"
-  },
-  {
-    title:"t1",
-    description:"d2"
-  }
-])
 
   return (
     <div className='flex flex-col h-[100vh] w-[100%]'>

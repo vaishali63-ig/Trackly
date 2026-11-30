@@ -35,6 +35,16 @@ const ListingPage = ()=>{
                         )
                     })
                 }
+                {
+                    !AllPurchases?.length&&(
+                        <div className="mt-8 rounded border-2 border-orange-500 border-dashed rounded-lg h-[100%] lg:w-[45%] h-[17rem] flex flex-col p-5 gap-2 justify-center items-center">
+                            <p>No Purchases Found</p>
+                            <NavLink className="w-[70%] p-2 bg-orange-500 rounded-lg hover:bg-orange-400 text-lg text-white border border-zinc-200 shadow" to="/create">Create Your First Purchase</NavLink>
+
+                        </div>
+                    )
+                }
+                
             </div>
             {
                 response.status=="failed"&&<p className="text-red-500 text-center p-2">{response.message}</p>
